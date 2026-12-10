@@ -1378,7 +1378,7 @@ function renderPrep(){
   </details>`; }).join("")}</div>`;
 }
 function renderNotes(){
-  const ns = ((DATA.notes || {}).notes || []).slice().sort((a, b) => (b.added || "").localeCompare(a.added || ""));
+  const ns = ((DATA.notes || {}).notes || []).slice();
   const head = `<div class="listhead"><div><h2>Takeaways</h2><p>Notes from talks and posters at NeurIPS 2026 Sydney: the story, each slide or poster explained in plain language, a glossary and a Farsi summary. Tap a slide photo to open it full size.</p></div></div>`;
   if (!ns.length) return head + `<div class="empty"><b>No notes yet</b></div>`;
   const q = terms();
