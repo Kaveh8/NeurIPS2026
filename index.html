@@ -555,11 +555,11 @@ async function connectStore(){
 async function loadData(){
   const res = await fetch("data.json");
   if (!res.ok) throw new Error("data " + res.status);
-  const [data, recs, comp] = await Promise.all([res.json(), fetch("recs.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("companies.json").then(r => r.ok ? r.json() : null).catch(() => null)]);
+  const [data, recs, comp] = await Promise.all([res.json(), fetch("recs.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null), fetch("companies.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null)]);
   data.recs = recs; data.companies = comp;
-  data.orals = await fetch("orals.json").then(r => r.ok ? r.json() : {}).catch(() => ({}));
-  data.prep = await fetch("prep.json").then(r => r.ok ? r.json() : {preps:[]}).catch(() => ({preps:[]}));
-  data.notes = await fetch("notes.json").then(r => r.ok ? r.json() : {notes:[]}).catch(() => ({notes:[]}));
+  data.orals = await fetch("orals.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  data.prep = await fetch("prep.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {preps:[]}).catch(() => ({preps:[]}));
+  data.notes = await fetch("notes.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {notes:[]}).catch(() => ({notes:[]}));
   return data;
 }
 const dkFmt = new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"});
