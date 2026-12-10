@@ -1377,7 +1377,7 @@ function renderPrep(){
 }
 function renderNotes(){
   const ns = ((DATA.notes || {}).notes || []).slice();
-  const head = `<div class="listhead"><div><h2>Takeaways</h2><p>Highlights from talks, tutorials and poster sessions at NeurIPS 2026 in Sydney: what each work does, the key ideas behind it, a short glossary and a Farsi summary. Tap a slide photo to open it full size.</p></div></div>`;
+  const head = `<div class="listhead"><div><h2>Takeaways</h2><p>Highlights from talks, tutorials and poster sessions at NeurIPS 2026 in Sydney: what each work does, the key ideas behind it and a short glossary. Tap a slide photo to open it full size.</p></div></div>`;
   if (!ns.length) return head + `<div class="empty"><b>No notes yet</b></div>`;
   const q = terms();
   const list = ns.filter(n => !q.length || q.every(t => JSON.stringify(n).toLowerCase().includes(t)));
