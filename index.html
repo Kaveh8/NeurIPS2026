@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>NeurIPS 2026 Sydney · Paper Atlas</title>
+<title>NeurIPS 2026 · Sydney</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230d6e62'/%3E%3Cstop offset='1' stop-color='%237a4ab3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23fff' stroke-opacity='.35' stroke-width='2'/%3E%3Cpath d='M32 9 L37 27 L55 32 L37 37 L32 55 L27 37 L9 32 L27 27 Z' fill='%23fff'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23fbe7a6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -347,7 +347,7 @@ details.vcard[open] summary{margin-bottom:6px}
 
 <header class="top">
   <div class="top-row gutter">
-    <div class="brand"><b>Paper Atlas</b><span>NeurIPS 2026 · Sydney · Dec 6–12</span></div>
+    <div class="brand"><b>NeurIPS 2026</b><span>Sydney · Dec 6–12</span></div>
     <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Search titles, abstracts, authors, institutions, rooms…" autocomplete="off"></label>
     <button class="iconbtn filters-toggle" id="ftoggle" aria-expanded="false">Filters</button>
@@ -355,13 +355,11 @@ details.vcard[open] summary{margin-bottom:6px}
   </div>
   <nav class="tabs gutter" role="tablist" id="tabs">
     <button role="tab" data-tab="all" aria-selected="true">All papers<span class="n" id="n-all"></span></button>
-    <button role="tab" data-tab="day" aria-selected="false">Day by day</button>
     <button role="tab" data-tab="events" aria-selected="false">Talks, tutorials &amp; workshops<span class="n" id="n-events"></span></button>
-    <button role="tab" data-tab="prep" aria-selected="false">Prep<span class="n" id="n-prep"></span></button>
     <button role="tab" data-tab="notes" aria-selected="false">Takeaways<span class="n" id="n-notes"></span></button>
-    <button role="tab" data-tab="schedule" aria-selected="false">My schedule</button>
-    <button role="tab" data-tab="saved" aria-selected="false">Saved<span class="n" id="n-saved"></span></button>
-    <button role="tab" data-tab="venue" aria-selected="false">Venue map</button>
+    <button role="tab" data-tab="prep" aria-selected="false">Prep<span class="n" id="n-prep"></span></button>
+    <button role="tab" data-tab="day" aria-selected="false">Schedule</button>
+    <button role="tab" data-tab="saved" aria-selected="false">Bookmarks<span class="n" id="n-saved"></span></button>
   </nav>
 </header>
 
@@ -1281,7 +1279,7 @@ function renderVenue(){
     const evs = (used.get(sel)||[]).slice().sort((a,b)=>(a.start||"").localeCompare(b.start||""));
     const isPosterHall = sel === posterRoom;
     list = `<div class="vcard" id="roomlist"><h3>${esc(sel)}</h3><p>${info?esc(info.tip):""}</p>
-      ${isPosterHall ? `<p>All six main-conference poster sessions (Tue–Thu, 10:00–13:00 and 17:00–20:00) are here. Open a day in Day by day to see the sessions.</p>` : ""}
+      ${isPosterHall ? `<p>All six main-conference poster sessions (Tue–Thu, 10:00–13:00 and 17:00–20:00) are here. Open a day in Schedule to see the sessions.</p>` : ""}
       ${evs.length ? `<div class="list">${evs.map(e=>eventCard(e)).join("")}</div>` : (isPosterHall ? "" : `<p>No events listed in this room.</p>`)}</div>`;
   }
 
@@ -1308,7 +1306,7 @@ function renderVenue(){
 }
 
 /* ---------- Main render ---------- */
-function render(){ if (["ask","recs","foryou","companies"].includes(state.tab)) state.tab = "all";
+function render(){ if (["ask","recs","foryou","companies","schedule","venue"].includes(state.tab)) state.tab = "all";
   if (!DATA) return;
   const main = $("#main"), re = hlRegex();
   let html = "";
@@ -1331,9 +1329,9 @@ function render(){ if (["ask","recs","foryou","companies"].includes(state.tab)) 
     const savedP = P.filter(p => getItem(p.key)?.saved || getItem(p.key)?.note);
     const arr = sortPapers(filterPapers(savedP));
     const savedE = E.filter(e => getItem(e.key)?.saved).sort((a,b)=>(a.start||"").localeCompare(b.start||""));
-    html = `<div class="listhead"><div><h2>Saved</h2><p>Your starred papers and events, with notes. <span class="mono">${savedP.length} papers · ${savedE.length} events</span></p></div>
+    html = `<div class="listhead"><div><h2>Bookmarks</h2><p>Papers and events you starred, kept in this browser. <span class="mono">${savedP.length} papers · ${savedE.length} events</span></p></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">${sortControl()}<button class="iconbtn" id="copyMd">Copy as Markdown</button><button class="iconbtn" id="dlCsv" hidden>Download CSV</button></div></div>
-      ${savedP.length+savedE.length ? "" : `<div class="empty"><b>Nothing saved yet</b>Tap the star on any paper or event. It will show here and in My schedule.</div>`}
+      ${savedP.length+savedE.length ? "" : `<div class="empty"><b>Nothing saved yet</b>Tap the star on any paper or event to bookmark it.</div>`}
       ${arr.length ? listBlock(arr, re) : ""}
       ${savedE.length ? `<h3 style="font-family:var(--f-display);margin:12px 0 0">Events</h3><div class="list">${savedE.map(e=>eventCard(e)).join("")}</div>` : ""}`;
     claudeDownloads().then(d => { const b = $("#dlCsv"); if (b && d) b.hidden = false; });
@@ -1363,7 +1361,7 @@ const prepFor = id => ((DATA && DATA.prep && DATA.prep.preps) || []).find(p => p
 const prepChip = e => prepFor(e.id) ? `<button class="prepchip" data-prep="${esc(prepFor(e.id).id)}">Prep notes</button>` : "";
 function renderPrep(){
   const ps = (DATA.prep && DATA.prep.preps) || [];
-  const head = `<div class="listhead"><div><h2>Prep before sessions</h2><p>Primers written before sessions: the big picture, a warm-up on what you need to know, and an intuition for each scheduled part.</p></div></div>`;
+  const head = `<div class="listhead"><div><h2>Prep before sessions</h2><p>Previews of selected tutorials and poster sessions: the big picture, useful background, and the key idea of each part.</p></div></div>`;
   if (!ps.length) return head + `<div class="empty"><b>Nothing here yet</b></div>`;
   return head + cardTools + `<div class="list">${ps.map(p => { const ev = evById.get(p.event); return `<details class="tnote pcard" id="prep-${esc(p.id)}"${OPEN.has("prep-" + p.id) ? " open" : ""}><summary>
     <div class="meta"><span class="badge g" style="--gc:var(--g-tut)">${ev ? esc(typeLabel(ev.type)) : "Session"}</span><span class="where">${esc(ev && ev.start ? fmtWhen(ev) : p.when)}</span><span class="where">${esc((ev && ev.room) || p.room || "")}</span></div>
@@ -1379,7 +1377,7 @@ function renderPrep(){
 }
 function renderNotes(){
   const ns = ((DATA.notes || {}).notes || []).slice();
-  const head = `<div class="listhead"><div><h2>Takeaways</h2><p>Notes from talks and posters at NeurIPS 2026 Sydney: the story, each slide or poster explained in plain language, a glossary and a Farsi summary. Tap a slide photo to open it full size.</p></div></div>`;
+  const head = `<div class="listhead"><div><h2>Takeaways</h2><p>Highlights from talks, tutorials and poster sessions at NeurIPS 2026 in Sydney: what each work does, the key ideas behind it, a short glossary and a Farsi summary. Tap a slide photo to open it full size.</p></div></div>`;
   if (!ns.length) return head + `<div class="empty"><b>No notes yet</b></div>`;
   const q = terms();
   const list = ns.filter(n => !q.length || q.every(t => JSON.stringify(n).toLowerCase().includes(t)));
@@ -1430,7 +1428,7 @@ function refreshStars(){
     const s = !!getItem(b.dataset.star)?.saved;
     b.setAttribute("aria-pressed", s); b.innerHTML = s ? STAR : STAR_O;
   });
-  const ds = $("#dStar"); if (ds) { const s = !!getItem(ds.dataset.k)?.saved; ds.setAttribute("aria-pressed", s); ds.innerHTML = (s?STAR:STAR_O).replace("<svg","<svg width=\"16\" height=\"16\"") + (s?" In my schedule":" Add to my schedule"); }
+  const ds = $("#dStar"); if (ds) { const s = !!getItem(ds.dataset.k)?.saved; ds.setAttribute("aria-pressed", s); ds.innerHTML = (s?STAR:STAR_O).replace("<svg","<svg width=\"16\" height=\"16\"") + (s?" Bookmarked":" Bookmark"); }
 }
 function updateCounts(){
   if (!DATA) return;
@@ -1486,7 +1484,7 @@ function openPaper(key){
       <h2>${hl(p.t, re)}</h2>
       <dl class="ww">
         <dt>When</dt><dd><b>${esc(p.st ? fmtDay(p.day, true) : "To be announced")}</b>${p.st?` · ${fmtTime(p.st)}–${fmtTime(p.en)} AEDT`:""}${isNow(p)?` <span class="nowtag">On now</span>`:""}</dd>
-        <dt>Where</dt><dd><b>${esc(p.r || "Room not listed")}</b>, ${VENUE} · ${board}${roomInfo(p.r)?`<br><span style="color:var(--muted)">${esc(roomInfo(p.r).tip)}</span> · <button class="linkish" data-showroom="${esc(canonRoom(p.r))}">Show on venue map</button>`:""}</dd>
+        <dt>Where</dt><dd><b>${esc(p.r || "Room not listed")}</b>, ${VENUE} · ${board}${roomInfo(p.r)?`<br><span style="color:var(--muted)">${esc(roomInfo(p.r).tip)}</span>`:""}</dd>
         <dt>Session</dt><dd><button class="linkish" data-gosession="${esc(p.s)}">${esc(sessShort(p.s)||"—")}</button>${sess?` <span style="color:var(--muted)">· ${sess.papers.length.toLocaleString()} posters, ${sess.papers.filter(isForYou).length} match your interests</span>`:""}</dd>
         ${p.os?`<dt>Oral talk</dt><dd><b>${esc(sessShort(p.os.s))}</b>${p.os.st?` · ${esc(fmtDay(dayKey(p.os.st), true))} ${fmtTime(p.os.st)}–${fmtTime(p.os.en)}`:""}${p.os.room?` · ${esc(p.os.room)}`:""}${p.os.url?` · <a href="${esc(p.os.url)}" target="_blank" rel="noopener">track page ↗</a>`:""}</dd>`
           : p.d==="O"?`<dt>Oral</dt><dd>Also presented as an oral talk. Oral sessions run 15:30–16:30, Tue–Thu; the NeurIPS page shows which track and room.</dd>`:""}
@@ -1496,7 +1494,7 @@ function openPaper(key){
       ${p.score>0?`<div class="tags">${topicTags(p)}</div>`:""}
       ${REC.get(key)||REC.get(key+":oral")?`<div class="whybox"><b>Why Claude recommends it${p.cur && RECS.cats ? " · " + esc(RECS.cats[p.cur.cat].label) : ""}</b>${esc((REC.get(key)||REC.get(key+":oral")).why)}</div>`:""}
       <div class="sec"><h3>Abstract</h3>${p.ab?`<p class="abstract">${hl(p.ab, re)}</p>`:`<p class="abstract" style="color:var(--muted)">The abstract was not available when this page was built. Open it on OpenReview.</p>`}</div>
-      <div class="sec"><h3 lang="fa">خلاصه‌ی فارسی</h3><div id="faBox">${faSection(p)}</div></div>
+      ${faSection(p) ? `<div class="sec"><h3 lang="fa">خلاصه‌ی فارسی</h3><div id="faBox">${faSection(p)}</div></div>` : ""}
       ${askSection(key)}
       <div class="sec"><h3>Authors (${p.a.length})</h3><ul class="alist">${p.a.map(a=>`<li><button data-author="${esc(a[0])}">${esc(a[0])}</button>${a[1]?` <span>· ${esc(a[1])}</span>`:""}</li>`).join("")}</ul></div>
       <div class="sec"><h3>Links</h3><div class="links">${links.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div></div>
@@ -1525,7 +1523,7 @@ function openEvent(key){
       <h2>${hl(e.title, re)}</h2>
       <dl class="ww">
         <dt>When</dt><dd><b>${esc(e.start ? fmtDay(e.day, true) : "To be announced")}</b>${e.start?` · ${fmtTime(e.start)}–${fmtTime(e.end)} AEDT`:""}${isNow(e)?` <span class="nowtag">On now</span>`:""}</dd>
-        <dt>Where</dt><dd><b>${esc(e.room || "Room not listed yet")}</b>, ${VENUE}${roomInfo(e.room)?`<br><span style="color:var(--muted)">${esc(roomInfo(e.room).tip)}</span> · <button class="linkish" data-showroom="${esc(canonRoom(e.room))}">Show on venue map</button>`:""}</dd>
+        <dt>Where</dt><dd><b>${esc(e.room || "Room not listed yet")}</b>, ${VENUE}${roomInfo(e.room)?`<br><span style="color:var(--muted)">${esc(roomInfo(e.room).tip)}</span>`:""}</dd>
         <dt>Kind</dt><dd>${esc(G[e.g].label)}</dd>
         ${e.room?"":`<dd class="note">The programme has no room for this yet. Check the NeurIPS page closer to the day.</dd>`}
       </dl>
@@ -1596,12 +1594,12 @@ function toast(t){ $("#toastRoot").innerHTML = `<div class="toast" role="status"
 
 /* ---------- Events ---------- */
 function syncMore(){ const b = document.querySelector(`#tabs [data-tab="${state.tab}"]`); if (b && b.classList.contains("sec2")) { $("#tabs").classList.add("showmore"); $("#moreTabs").textContent = "Less ▴"; } }
-function setTab(t){ if (["ask","recs","foryou","companies"].includes(t)) t = "all"; state.tab = t; setTimeout(syncMore); state.limit = 50; LS.set("tab2", t); document.querySelectorAll("#tabs [data-tab]").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===t)); render(); window.scrollTo({top:0}); }
+function setTab(t){ if (["ask","recs","foryou","companies","schedule","venue"].includes(t)) t = "all"; state.tab = t; setTimeout(syncMore); state.limit = 50; LS.set("tab2", t); document.querySelectorAll("#tabs [data-tab]").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===t)); render(); window.scrollTo({top:0}); }
 function toggleStar(k){
   const now = !getItem(k)?.saved;
   setItem(k, {saved: now, kind:k[0], id:k.slice(1)});
   refreshStars();
-  toast(now ? "Added to My schedule" : "Removed from My schedule");
+  toast(now ? "Added to Bookmarks" : "Removed from Bookmarks");
   if (["saved","schedule"].includes(state.tab)) render();
 }
 document.addEventListener("click", async ev => {
