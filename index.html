@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>NeurIPS 2026 · Sydney</title>
+<title>NeurIPS 2026 Notes (unofficial) · Sydney</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230d6e62'/%3E%3Cstop offset='1' stop-color='%237a4ab3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23fff' stroke-opacity='.35' stroke-width='2'/%3E%3Cpath d='M32 9 L37 27 L55 32 L37 37 L32 55 L27 37 L9 32 L27 27 Z' fill='%23fff'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23fbe7a6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -347,9 +347,9 @@ details.vcard[open] summary{margin-bottom:6px}
 
 <header class="top">
   <div class="top-row gutter">
-    <div class="brand"><b>NeurIPS 2026</b><span>Sydney · Dec 6–12</span></div>
+    <div class="brand"><b>NeurIPS 2026 Notes</b><span>Unofficial · Sydney · Dec 6–12</span></div>
     <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Search titles, abstracts, authors, institutions, rooms…" autocomplete="off"></label>
+      <input id="q" type="search" placeholder="Search titles, authors, institutions, rooms…" autocomplete="off"></label>
     <button class="iconbtn filters-toggle" id="ftoggle" aria-expanded="false">Filters</button>
     <span class="sync" id="sync">Saved in this browser</span>
   </div>
@@ -399,7 +399,7 @@ details.vcard[open] summary{margin-bottom:6px}
   </aside>
 
   <main class="main" id="main">
-    <div class="loading"><b>Loading the NeurIPS 2026 Sydney programme…</b>3,874 papers with abstracts, plus tutorials, talks and workshops.</div>
+    <div class="loading"><b>Loading the NeurIPS 2026 Sydney programme…</b>Papers, tutorials, talks and workshops.</div>
   </main>
 </div>
 
@@ -684,7 +684,7 @@ function topicTags(p){
 function authorsShort(p){ const n = p.a.length; const names = p.a.slice(0,6).map(a=>a[0]).join(", "); return n > 6 ? `${names} +${n-6}` : names; }
 function paperCard(p, re){
   const it = getItem(p.key);
-  const snip = p.ab ? hl(p.ab.slice(0, 420), re) : "<em>Abstract not available. Open the paper on OpenReview.</em>";
+  const snip = p.ab ? hl(p.ab.slice(0, 420), re) : "";
   return `<article class="card${state.open===p.key?" open":""}" data-key="${p.key}" tabindex="0">
     <div class="meta">${catBadge(p)}<span class="badge ${p.d}">${DEC[p.d]}</span><span class="where">${esc(fmtWhen(p))}</span><span>${esc(p.r||"")}${p.pos&&p.pos!=="None"?` · board #${esc(String(p.pos).replace(/^#/,""))}`:""}</span><span>${esc(sessShort(p.s))}</span>${p.os?`<span>Oral: ${esc(sessShort(p.os.s))}</span>`:""}${it?.status?`<span class="status-pill">${it.status==="visited"?"Visited":"To visit"}</span>`:""}${it?.note?`<span class="status-pill">Note</span>`:""}</div>
     <h4>${hl(p.t, re)}</h4>
@@ -1452,7 +1452,7 @@ function renderRail(){
   $("#session").innerHTML = `<option value="">Any session</option>` + sess.map(s=>`<option value="${esc(s.s)}"${s.s===state.session?" selected":""}>${esc(sessShort(s.s))} · ${esc(fmtDay(s.day))} ${fmtTime(s.st)}</option>`).join("");
   document.querySelectorAll("#types [data-d]").forEach(b => b.setAttribute("aria-pressed", state.types.has(b.dataset.d)));
   $("#hideVisited").setAttribute("aria-pressed", state.hideVisited);
-  $("#railfoot").textContent = `Data from the NeurIPS 2026 schedule and paper pages, collected ${DATA.generated}. All times are Sydney time (AEDT, UTC+11). Rooms and times can change; check the NeurIPS page before you go.`;
+  $("#railfoot").textContent = `Unofficial notes. Programme data from the public NeurIPS 2026 schedule, collected ${DATA.generated}. All times are Sydney time (AEDT, UTC+11). Rooms and times can change; check the NeurIPS page before you go.`;
 }
 
 /* ---------- Detail drawer ---------- */
@@ -1493,7 +1493,7 @@ function openPaper(key){
       </dl>
       ${p.score>0?`<div class="tags">${topicTags(p)}</div>`:""}
       ${REC.get(key)||REC.get(key+":oral")?`<div class="whybox"><b>Why Claude recommends it${p.cur && RECS.cats ? " · " + esc(RECS.cats[p.cur.cat].label) : ""}</b>${esc((REC.get(key)||REC.get(key+":oral")).why)}</div>`:""}
-      <div class="sec"><h3>Abstract</h3>${p.ab?`<p class="abstract">${hl(p.ab, re)}</p>`:`<p class="abstract" style="color:var(--muted)">The abstract was not available when this page was built. Open it on OpenReview.</p>`}</div>
+      <div class="sec"><h3>Abstract</h3>${p.ab?`<p class="abstract">${hl(p.ab, re)}</p>`:`<p class="abstract" style="color:var(--muted)">Read the abstract on the official NeurIPS page or OpenReview (links below).</p>`}</div>
       ${faSection(p) ? `<div class="sec"><h3 lang="fa">خلاصه‌ی فارسی</h3><div id="faBox">${faSection(p)}</div></div>` : ""}
       ${askSection(key)}
       <div class="sec"><h3>Authors (${p.a.length})</h3><ul class="alist">${p.a.map(a=>`<li><button data-author="${esc(a[0])}">${esc(a[0])}</button>${a[1]?` <span>· ${esc(a[1])}</span>`:""}</li>`).join("")}</ul></div>
@@ -1530,7 +1530,7 @@ function openEvent(key){
       ${e.score>0?`<div class="tags">${topicTags(e)}</div>`:""}
       ${REC.get(key)?`<div class="whybox"><b>Why Claude recommends it${REC.get(key).tier==="alt"?" (alternative)":""}</b>${esc(REC.get(key).why)}</div>`:""}
       ${prepFor(e.id)?`<div class="whybox"><b>Prepared for you</b>A pre-session review is ready: big picture, warm-up and an intuition for each part. <button class="linkish" data-prep="${esc(prepFor(e.id).id)}">Read the prep notes</button></div>`:""}
-      <div class="sec"><h3>About</h3>${e.ab?`<p class="abstract">${hl(e.ab, re)}</p>`:`<p class="abstract" style="color:var(--muted)">No description in the programme data. The NeurIPS page has the full details.</p>`}</div>
+      <div class="sec"><h3>About</h3>${e.ab?`<p class="abstract">${hl(e.ab, re)}</p>`:`<p class="abstract" style="color:var(--muted)">See the official NeurIPS page for the description.</p>`}</div>
       ${askSection(key)}
       ${e.people.length?`<div class="sec"><h3>${roleLabel}</h3><ul class="alist">${e.people.map(n=>`<li><button data-author="${esc(n)}">${esc(n)}</button></li>`).join("")}</ul></div>`:""}
       ${e.company ? `<div class="sec"><h3>From ${esc(e.company)}'s invitation email</h3><p class="abstract"><button class="linkish" data-ckey="${e.ckey}">See ${esc(e.company)}: booth, open roles and papers</button></p></div>` : ""}
@@ -1708,4 +1708,6 @@ loadData().then(d => {
 })();
 </script>
 
+<footer class="sitefoot gutter"><p><b>Unofficial personal notes.</b> Not affiliated with or endorsed by NeurIPS. Summaries and explanations are informal notes written with AI assistance and may contain errors; please read the original papers. Programme data (titles, authors, times, rooms) comes from the public NeurIPS 2026 schedule at <a href="https://neurips.cc/Conferences/2026" target="_blank" rel="noopener">neurips.cc</a>; all papers, posters and abstracts belong to their authors. Authors who would like a summary or photo changed or removed, please get in touch via <a href="https://kaveh8.github.io/" target="_blank" rel="noopener">kaveh8.github.io</a>.</p></footer>
+<style>.sitefoot{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;padding-bottom:28px;font-size:.8rem;line-height:1.6;color:var(--muted);max-width:110ch}.sitefoot a{color:inherit}</style>
 </body></html>
